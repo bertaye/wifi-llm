@@ -1,0 +1,21 @@
+dependencies:
+  espressif/fmt:
+    component_hash: aad535ae0552e693978867f5e53731c8ae6592092cfb087698b7ec1ddf75c7cb
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=4.1'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 11.0.1
+  idf:
+    source:
+      type: idf
+    version: 5.5.1
+direct_dependencies:
+- espressif/fmt
+- idf
+manifest_hash: 4239a9fd526dbf301d3bea50d04ca846ec873830acf2e90d13581c2e34846c06
+target: esp32s3
+version: 2.0.0
