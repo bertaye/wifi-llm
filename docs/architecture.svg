@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1194ab"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="918" height="428" rx="10" fill="#f7fafb" stroke="#dde5e8"/>
+
+  <!-- PC -->
+  <rect x="35" y="75" width="270" height="290" rx="8" fill="#ffffff" stroke="#8fa3ac" stroke-width="1.5"/>
+  <text x="170" y="107" text-anchor="middle" font-size="17" font-weight="600" fill="#22333c">PC (ModelHost)</text>
+  <text x="170" y="128" text-anchor="middle" font-size="12.5" fill="#64777f">answers each request with raw view bytes</text>
+
+  <rect x="65" y="155" width="210" height="130" rx="6" fill="#f1f6f7" stroke="#8fa3ac"/>
+  <text x="170" y="185" text-anchor="middle" font-size="14.5" font-weight="600" fill="#22333c">stories15M-q8.bin</text>
+  <text x="170" y="206" text-anchor="middle" font-size="12.5" fill="#64777f">17 MB, q8 blocks</text>
+  <text x="170" y="224" text-anchor="middle" font-size="12.5" fill="#64777f">(32 int8 + f32 scale / 36 B)</text>
+  <!-- block glyphs -->
+  <g fill="#1fb6cd" opacity="0.85">
+    <rect x="106" y="244" width="24" height="18" rx="2"/>
+    <rect x="134" y="244" width="24" height="18" rx="2"/>
+    <rect x="162" y="244" width="24" height="18" rx="2"/>
+    <rect x="190" y="244" width="24" height="18" rx="2"/>
+  </g>
+  <text x="170" y="322" text-anchor="middle" font-size="12.5" fill="#64777f">loads f32 or native q8,</text>
+  <text x="170" y="340" text-anchor="middle" font-size="12.5" fill="#64777f">slices tensors on demand</text>
+
+  <!-- ESP32 -->
+  <rect x="615" y="45" width="270" height="350" rx="8" fill="#ffffff" stroke="#8fa3ac" stroke-width="1.5"/>
+  <text x="750" y="77" text-anchor="middle" font-size="17" font-weight="600" fill="#22333c">ESP32-S3 (512 KiB RAM)</text>
+
+  <rect x="640" y="100" width="220" height="72" rx="6" fill="#f1f6f7" stroke="#8fa3ac"/>
+  <text x="750" y="130" text-anchor="middle" font-size="14" font-weight="600" fill="#22333c">tokenizer.bin</text>
+  <text x="750" y="150" text-anchor="middle" font-size="12.5" fill="#64777f">memory-mapped flash</text>
+
+  <rect x="640" y="192" width="220" height="72" rx="6" fill="#e7f7fa" stroke="#1fb6cd" stroke-width="1.5"/>
+  <text x="750" y="222" text-anchor="middle" font-size="14" font-weight="600" fill="#22333c">96 KiB shared buffer</text>
+  <text x="750" y="242" text-anchor="middle" font-size="12.5" fill="#64777f">weights consumed in bites</text>
+
+  <rect x="640" y="284" width="220" height="88" rx="6" fill="#f1f6f7" stroke="#8fa3ac"/>
+  <text x="750" y="312" text-anchor="middle" font-size="14" font-weight="600" fill="#22333c">q8 KV cache</text>
+  <text x="750" y="332" text-anchor="middle" font-size="12.5" fill="#64777f">10-token window,</text>
+  <text x="750" y="350" text-anchor="middle" font-size="12.5" fill="#64777f">BOS pinned</text>
+
+  <!-- request arrow: ESP32 -> PC -->
+  <line x1="613" y1="150" x2="310" y2="150" stroke="#1194ab" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="460" y="115" text-anchor="middle" font-size="13.5" font-weight="600" fill="#22333c">~30 TensorRequests per token (20 B each)</text>
+  <text x="460" y="135" text-anchor="middle" font-size="12.5" fill="#64777f">whole forward pass batched into one TCP send</text>
+
+  <!-- response arrow: PC -> buffer -->
+  <line x1="307" y1="228" x2="638" y2="228" stroke="#1194ab" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="460" y="258" text-anchor="middle" font-size="13.5" font-weight="600" fill="#22333c">raw weight bytes, in request order</text>
+  <text x="460" y="278" text-anchor="middle" font-size="12.5" fill="#64777f">TCP port 9000, no framing, sizes derived from shapes</text>
+
+  <text x="460" y="410" text-anchor="middle" font-size="13" font-style="italic" fill="#4a5c64">the whole 17 MB crosses the air for every generated token</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1194ab"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="918" height="468" rx="10" fill="#f7fafb" stroke="#dde5e8"/>
+  <text x="460" y="34" text-anchor="middle" font-size="15" font-weight="600" fill="#22333c">one generated token</text>
+
+  <!-- lifeline heads -->
+  <rect x="120" y="52" width="160" height="40" rx="6" fill="#ffffff" stroke="#8fa3ac" stroke-width="1.5"/>
+  <text x="200" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#22333c">ESP32</text>
+  <rect x="640" y="52" width="160" height="40" rx="6" fill="#ffffff" stroke="#8fa3ac" stroke-width="1.5"/>
+  <text x="720" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#22333c">ModelHost</text>
+
+  <!-- lifelines -->
+  <line x1="200" y1="92" x2="200" y2="440" stroke="#8fa3ac" stroke-dasharray="5 4"/>
+  <line x1="720" y1="92" x2="720" y2="440" stroke="#8fa3ac" stroke-dasharray="5 4"/>
+
+  <!-- 1: batched requests -->
+  <line x1="200" y1="130" x2="717" y2="130" stroke="#1194ab" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="460" y="118" text-anchor="middle" font-size="13.5" font-weight="600" fill="#22333c">the whole pass's recipe: ~30 TensorRequests, one batched send</text>
+
+  <!-- loop frame -->
+  <rect x="80" y="155" width="760" height="165" rx="6" fill="none" stroke="#8fa3ac" stroke-width="1.2"/>
+  <rect x="80" y="155" width="120" height="26" rx="6" fill="#e7f7fa" stroke="#8fa3ac" stroke-width="1.2"/>
+  <text x="140" y="173" text-anchor="middle" font-size="12.5" font-weight="600" fill="#22333c">per layer  ×6</text>
+
+  <!-- 2: weight bites -->
+  <line x1="720" y1="215" x2="203" y2="215" stroke="#1194ab" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="460" y="203" text-anchor="middle" font-size="13.5" font-weight="600" fill="#22333c">rms vectors + wq wk wv wo, w1 w3 w2 rows</text>
+  <text x="460" y="234" text-anchor="middle" font-size="12.5" fill="#64777f">responses drained in request order, buffer-sized bites</text>
+
+  <!-- note: matmul -->
+  <rect x="115" y="255" width="380" height="46" rx="5" fill="#fdf6e7" stroke="#d9b96a"/>
+  <text x="305" y="274" text-anchor="middle" font-size="12.5" fill="#4a5c64">each bite is matmul'd into its slice of the output,</text>
+  <text x="305" y="292" text-anchor="middle" font-size="12.5" fill="#4a5c64">then the buffer is overwritten by the next bite</text>
+
+  <!-- 3: classifier -->
+  <line x1="720" y1="360" x2="203" y2="360" stroke="#1194ab" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="460" y="348" text-anchor="middle" font-size="13.5" font-weight="600" fill="#22333c">classifier sweep: all 32000 vocab rows, in bites</text>
+
+  <!-- note: argmax -->
+  <rect x="115" y="382" width="380" height="46" rx="5" fill="#fdf6e7" stroke="#d9b96a"/>
+  <text x="305" y="401" text-anchor="middle" font-size="12.5" fill="#4a5c64">streamed argmax / Gumbel sample: only the running</text>
+  <text x="305" y="419" text-anchor="middle" font-size="12.5" fill="#4a5c64">best survives; full logits never exist → next token</text>
+</svg>

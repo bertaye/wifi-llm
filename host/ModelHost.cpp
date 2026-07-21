@@ -3,7 +3,7 @@
 // TensorRequest, apply Slice, send the view's bytes. Linux/Windows,
 // sockets via kissnet.
 //
-// Build: g++ -std=c++2b -O2 -Imain host/ModelHost.cpp -o ModelHost
+// Build: g++ -std=c++17 -O2 -Imain -Imain/tensor -Imain/llama2 host/ModelHost.cpp -o ModelHost
 // Run:   ./ModelHost <client-ip> [model.bin]
 #include <array>
 #include <cstdint>
