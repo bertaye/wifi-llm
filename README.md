@@ -98,8 +98,8 @@ listens again after EOS.
 
 | target | buffer | tok/s | notes |
 | --- | --- | --- | --- |
-| ESP32-S3 | 96 KiB | *fill in* | ~17 MB downloaded per token |
-| ESP32 (WROOM) | 48 KiB | *fill in* | smaller TCP window, less DRAM |
+| ESP32-S3 | 96 KiB | ~0.2 | ~17 MB downloaded per token |
+| ESP32 (WROOM) | 48 KiB | ~0.15 | smaller TCP window, less DRAM |
 
 The per-token log splits time into `net` (wire), `matmul`, and `other`, so you
 can see exactly what you're bound by. Tuning lives in
